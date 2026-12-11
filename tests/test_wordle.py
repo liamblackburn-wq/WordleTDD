@@ -14,33 +14,13 @@ from src.wordle import wordle
 # Guess  = “chore”
 # Result = “00010”
 
-# parameterise
-
-# @pytest.mark.parametrize(
-#     "wordle, guess, expected",
-#     [
-#         ("a", "a", "2"),
-#         ("a", "b", "0"),
-#         ("b", "c", "0"),
-#         ("aa", "aa", "22"),
-#         ("aa", "bb", "00"),
-#     ],
-#     ids=[
-#         "one_letter_match_a",
-#         "one_letter_fail",
-#         "one_letter_match_c",
-#         "two_letter_match",
-#         "two_letter_fail",
-#     ],
-# )
-# def test_wordle_check(wordle, guess, expected):
-#     assert wordle_check(wordle, guess) == expected
-
-def test_returns_0_for_no_matches():
-    assert wordle("AAAAA", "BBBBB") == "00000"
-
-def test_returns_1_for_single_match():
-    assert wordle("AAABA", "AAABA") == "11101"
-
-def test_returns_1_for_two_matches():
-    assert wordle("ABABA", "CBCBC") == "01010"
+@pytest.mark.parametrize(
+    "target, guess, expected",
+    [
+        ("AAAAA", "BBBBB", "00000"),
+        ("AAAAA", "AAABA", "11101"),
+        ("ABABA", "CBCBC", "01010"),
+    ],
+)
+def test_wordle_check(target, guess, expected):
+    assert wordle(target, guess) == expected
