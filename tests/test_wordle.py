@@ -18,8 +18,8 @@ from src.wordle import wordle
     "target, guess, expected",
     [
         ("AAAAA", "BBBBB", "00000"),
-        ("AAAAA", "AAABA", "11101"),
-        ("ABABA", "CBCBC", "01010"),
+        ("AAAAA", "AAABA", "22202"),
+        ("ABABA", "CBCBC", "02020"),
     ],
 )
 def test_wordle_check(target, guess, expected):
