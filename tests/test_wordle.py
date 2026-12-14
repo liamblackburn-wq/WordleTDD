@@ -20,6 +20,7 @@ from src.wordle import wordle
         ("ropes", "child", "00000"),
         ("water", "waves", "22020"),
         ("stair", "chore", "00010"),
+        ("hairy", "charm", "01120"),
     ],
 )
 def test_wordle_check(target, guess, expected):
