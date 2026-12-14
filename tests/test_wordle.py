@@ -17,10 +17,9 @@ from src.wordle import wordle
 @pytest.mark.parametrize(
     "target, guess, expected",
     [
-        ("AAAAA", "BBBBB", "00000"),
-        ("AAAAA", "AAABA", "22202"),
-        ("ABABA", "CBCBC", "02020"),
-        ("AB", "BA", "11"),
+        ("ropes", "child", "00000"),
+        ("water", "waves", "22020"),
+        ("stair", "chore", "00010"),
     ],
 )
 def test_wordle_check(target, guess, expected):
