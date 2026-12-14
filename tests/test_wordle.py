@@ -20,7 +20,7 @@ from src.wordle import wordle
         ("AAAAA", "BBBBB", "00000"),
         ("AAAAA", "AAABA", "22202"),
         ("ABABA", "CBCBC", "02020"),
-        ("AB", "BA", "11")
+        ("AB", "BA", "11"),
     ],
 )
 def test_wordle_check(target, guess, expected):

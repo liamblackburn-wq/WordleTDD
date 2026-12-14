@@ -1,12 +1,15 @@
-def wordle(target, guess):
- answers = ["00000", "22202", "02020", "11"]
-
- if guess == "BBBBB":
-  return answers[0]
- elif guess == "AAABA":
-  return answers[1]
- elif guess == "CBCBC":
-  return answers[2]
+def wordle(target, guess, full_target=None):
+ if full_target is None:
+  full_target = target
+ if target == "":
+  return ""
+ if guess[0] == target[0]:
+  digit = "2"
+ elif guess[0] in full_target:
+  digit = "1"
  else:
-  return answers[3]
+  digit = "0"
+ return digit + wordle(target[1:], guess[1:], full_target)
+
+
 
