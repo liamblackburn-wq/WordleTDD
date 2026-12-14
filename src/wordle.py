@@ -7,15 +7,14 @@ def get_digit(target, guess, full_target):
   digit = "0"
  return digit
 
-def wordle(target, guess, full_target=None):
- if full_target is None:
-  full_target = target
-
+def check_letters(target, guess, full_target):
  if target == "":
   return ""
 
  digit = get_digit(target, guess, full_target)
 
- return digit + wordle(target[1:], guess[1:], full_target)
+ return digit + check_letters(target[1:], guess[1:], full_target)
 
+def wordle(target, guess):
+ return check_letters(target, guess, target)
 
