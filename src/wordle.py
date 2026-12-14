@@ -7,7 +7,7 @@ def wordle(target, guess):
  for i in range(len(guess)):
   if guess[i] == target[i]:
    result[i] = "2"
-   target_leftover_letters.remove(target[i])
+   target_leftover_letters.remove(guess[i])
 
  for i in range(len(guess)):
   if result[i] == "0" and guess[i] in target_leftover_letters:
