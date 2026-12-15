@@ -1,13 +1,14 @@
 def wordle(target, guess):
+    result = []
+    leftovers = [target_letter for target_letter, guess_letter in zip(target, guess) if guess_letter != target_letter]
 
- result = ["0"] * len(guess)
+    for target_letter, guess_letter in zip(target, guess):
+        if guess_letter == target_letter:
+            result.append("2")
+        elif guess_letter in leftovers:
+            result.append("1")
+            leftovers.remove(guess_letter)
+        else:
+            result.append("0")
 
- target_leftover_letters = [target_letter for target_letter, guess_letter in zip(target, guess) if guess_letter != target_letter]
-
- for i, (target_letter, guess_letter) in enumerate(zip(target, guess)):
-  if guess_letter == target_letter:
-    result[i] = "2"
-  elif guess_letter in target_leftover_letters:
-    result[i] = "1"
-    target_leftover_letters.remove(guess_letter)
- return "".join(result)
+    return "".join(result)
